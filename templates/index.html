@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CPU Studio — Scheduling Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">CS</div>
+      <div><b>CPU Studio</b><small>OPERATING SYSTEMS LAB</small></div>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+    <a class="nav active" href="#dashboard">▦ &nbsp; Dashboard</a>
+    <a class="nav" href="#processes">▤ &nbsp; Process manager</a>
+    <a class="nav" href="#timeline">◷ &nbsp; Gantt timeline</a>
+    <a class="nav" href="#analytics">▥ &nbsp; Analytics</a>
+
+    <div class="sidebar-status">
+      <span class="dot"></span> Local C engine
+      <small>EDUCATIONAL SIMULATOR</small>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">OPERATING SYSTEMS / SIMULATOR</div>
+        <h1>CPU Scheduling Lab</h1>
+        <p>Explore how scheduling policies shape CPU performance.</p>
+      </div>
+      <div class="actions">
+        <button class="button secondary" id="sampleBtn">Load sample</button>
+        <button class="button primary" id="runBtn">▶ Run simulation</button>
+      </div>
+    </header>
+
+    <section class="metrics">
+      <article class="metric"><span>AVG. WAITING TIME</span><strong id="avgWaiting">—</strong><small>Time units</small></article>
+      <article class="metric"><span>AVG. TURNAROUND</span><strong id="avgTurnaround">—</strong><small>Time units</small></article>
+      <article class="metric"><span>CPU UTILIZATION</span><strong id="cpuUtil">—</strong><small>Busy time / elapsed time</small></article>
+      <article class="metric"><span>THROUGHPUT</span><strong id="throughput">—</strong><small>Processes / time unit</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="heading">
+        <div><div class="eyebrow">CONFIGURATION</div><h2>Simulation setup</h2></div>
+        <span class="pill">C ENGINE</span>
+      </div>
+
+      <div class="settings">
+        <label>Scheduling algorithm
+          <select id="algorithm">
+            <option value="fcfs">FCFS — First Come First Served</option>
+            <option value="sjf">SJF — Shortest Job First</option>
+            <option value="srtf">SRTF — Shortest Remaining Time</option>
+            <option value="priority">Priority — Non-preemptive</option>
+            <option value="priority_preemptive">Priority — Preemptive</option>
+            <option value="rr">Round Robin</option>
+            <option value="hrrn">HRRN — Highest Response Ratio Next</option>
+          </select>
+        </label>
+
+        <label>Time quantum
+          <input id="quantum" type="number" min="1" value="2">
+        </label>
+
+        <label>Import CSV
+          <input id="csvFile" type="file" accept=".csv,.txt">
+        </label>
+      </div>
+      <div id="notice" class="notice">Ready. Load the sample or enter your own processes.</div>
+    </section>
+
+    <section class="panel" id="processes">
+      <div class="heading">
+        <div><div class="eyebrow">INPUT DATA</div><h2>Process manager</h2>
+          <p class="muted">Smaller priority number means higher priority.</p>
+        </div>
+        <div class="actions">
+          <button class="button secondary" id="addBtn">＋ Add process</button>
+          <button class="button secondary" id="exportBtn">↓ Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>PROCESS ID</th><th>ARRIVAL</th><th>CPU BURST</th><th>PRIORITY</th><th></th></tr></thead>
+          <tbody id="processRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="timeline">
+      <div class="heading">
+        <div><div class="eyebrow">EXECUTION TRACE</div><h2>Gantt timeline</h2>
+          <p class="muted">Blocks show the CPU owner and execution interval.</p>
+        </div>
+        <span class="pill" id="timelineLabel">AWAITING RUN</span>
+      </div>
+      <div class="gantt" id="gantt"><div class="empty">Run a simulation to see the timeline.</div></div>
+      <div class="time-scale" id="timeScale"></div>
+    </section>
+
+    <section class="panel" id="analytics">
+      <div class="heading"><div><div class="eyebrow">RESULTS</div><h2>Performance analytics</h2></div></div>
+
+      <div class="charts">
+        <div class="chart-panel"><h3>Waiting time by process</h3><canvas id="waitingChart"></canvas></div>
+        <div class="chart-panel"><h3>Turnaround time by process</h3><canvas id="turnaroundChart"></canvas></div>
+      </div>
+
+      <div class="table-scroll results">
+        <table>
+          <thead><tr><th>PROCESS</th><th>START</th><th>COMPLETION</th><th>TURNAROUND</th><th>WAITING</th><th>RESPONSE</th></tr></thead>
+          <tbody id="resultRows"><tr><td colspan="6" class="empty-cell">No results yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>CPU Studio <span>Warm Espresso · Built with C, Flask and JavaScript</span></footer>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

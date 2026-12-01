@@ -1,0 +1,12 @@
+# Compiled C engine (built with `make`)
+scheduler_engine
+scheduler_engine.exe
+*.o
+*.obj
+*.pdb
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
